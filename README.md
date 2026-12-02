@@ -44,9 +44,11 @@ python gradcam.py                 # -> results/gradcam_grid.png
 ```
 
 The dataset downloads automatically on first run. Random seeds are fixed
-(`seed=42`) and trained weights + the results CSV are committed, so the numbers
-are reproducible. Runs in minutes on a Google Colab free GPU; a few tens of
-minutes on CPU.
+(`seed=42`), and the results CSV and figures are committed so the reported
+numbers can be checked without retraining. Trained weights (~45 MB each) are
+written to `weights/` by `train.py` but kept out of version control since they
+regenerate from the fixed seed. Runs in minutes on a Google Colab free GPU; a
+few tens of minutes on CPU.
 
 > **CPU-only install:** install the CPU torch build first with
 > `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu`,
