@@ -1,0 +1,24 @@
+ResShift-CXR training summary (seed=42, CPU, ResNet-18 pretrained)
+Generated from one reproducible run of: python train.py --mode both
+
+=== Training [baseline] === train=SplitStats(n=4708, n_normal=1214, n_pneumonia=3494)
+[baseline] epoch  1/15  loss=0.0668  val_auc=0.9979  val_acc=0.9771  bal_acc=0.9701  (77s)  <- best (saved)
+[baseline] epoch  2/15  loss=0.0320  val_auc=0.9994  val_acc=0.9905  bal_acc=0.9912  (70s)  <- best (saved)
+[baseline] epoch  3/15  loss=0.0154  val_auc=0.9989  val_acc=0.9905  bal_acc=0.9863  (72s)
+[baseline] epoch  4/15  loss=0.0167  val_auc=0.9991  val_acc=0.9847  bal_acc=0.9825  (72s)
+[baseline] epoch  5/15  loss=0.0078  val_auc=0.9995  val_acc=0.9943  bal_acc=0.9913  (73s)  <- best (saved)
+[baseline] epoch  6/15  loss=0.0036  val_auc=0.9993  val_acc=0.9905  bal_acc=0.9912  (73s)
+[baseline] epoch  7/15  loss=0.0077  val_auc=0.9986  val_acc=0.9885  bal_acc=0.9875  (68s)
+[baseline] epoch  8/15  loss=0.0035  val_auc=0.9995  val_acc=0.9905  bal_acc=0.9887  (73s)
+[baseline] epoch  9/15  loss=0.0044  val_auc=0.9987  val_acc=0.9866  bal_acc=0.9813  (74s)
+[baseline] early stop: no val-AUC gain for 4 epochs
+[baseline] best val AUC 0.9995 at epoch 5 -> /home/user/ResShift-CXR/weights/baseline.pt
+=== Training [augmented] === train=SplitStats(n=4708, n_normal=1214, n_pneumonia=3494)
+[augmented] epoch  1/15  loss=0.0814  val_auc=0.9978  val_acc=0.9809  bal_acc=0.9702  (70s)  <- best (saved)
+[augmented] epoch  2/15  loss=0.0414  val_auc=0.9993  val_acc=0.9905  bal_acc=0.9863  (71s)  <- best (saved)
+[augmented] epoch  3/15  loss=0.0307  val_auc=0.9977  val_acc=0.9504  bal_acc=0.9666  (76s)
+[augmented] epoch  4/15  loss=0.0214  val_auc=0.9984  val_acc=0.9828  bal_acc=0.9812  (76s)
+[augmented] epoch  5/15  loss=0.0166  val_auc=0.9988  val_acc=0.9809  bal_acc=0.9775  (80s)
+[augmented] epoch  6/15  loss=0.0149  val_auc=0.9991  val_acc=0.9924  bal_acc=0.9924  (72s)
+[augmented] early stop: no val-AUC gain for 4 epochs
+[augmented] best val AUC 0.9993 at epoch 2 -> /home/user/ResShift-CXR/weights/augmented.pt

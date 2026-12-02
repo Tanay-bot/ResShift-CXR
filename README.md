@@ -3,7 +3,10 @@
 **Question:** How much accuracy does a pneumonia classifier lose as chest
 X-ray resolution drops, and can training on mixed resolutions get it back?
 
-**Headline result:** <!-- HEADLINE --> _(filled in from the measured results below)_
+**Headline result:** As test images drop from 128 px to 28 px, the baseline's
+AUC falls from **0.98 → 0.93** and its accuracy collapses from **0.91 → 0.64**;
+a model trained with resolution augmentation holds **AUC 0.97** and
+**accuracy 0.87** at 28 px — recovering almost all of the lost performance.
 
 Medical images often arrive at lower quality than a model was trained on:
 phone photos of scans, compressed uploads, older equipment. This repo measures
@@ -58,7 +61,29 @@ few tens of minutes on CPU.
 
 ## Results
 
-<!-- RESULTS_TABLE -->
+Both models are trained once with a fixed seed and evaluated on the official
+PneumoniaMNIST **test** split at each resolution.
+
+### Test AUC by resolution (headline metric)
+
+| Model | 128px | 64px | 32px | 28px |
+|---|---|---|---|---|
+| Baseline | 0.984 | 0.980 | 0.942 | 0.926 |
+| Resolution-augmented | 0.979 | 0.978 | 0.977 | 0.973 |
+
+### Test accuracy by resolution
+
+| Model | 128px | 64px | 32px | 28px |
+|---|---|---|---|---|
+| Baseline | 0.909 | 0.782 | 0.643 | 0.636 |
+| Resolution-augmented | 0.907 | 0.864 | 0.877 | 0.870 |
+
+The baseline degrades gracefully in AUC down to 64 px but falls off sharply
+below it, and its **accuracy** collapses much earlier — by 32 px it is barely
+above the 62.5% rate of always predicting "pneumonia," because low-resolution
+inputs push its probabilities past the 0.5 threshold. Resolution augmentation
+keeps both AUC and accuracy almost flat across every resolution, at a small
+(~0.005 AUC) cost at full resolution.
 
 ![AUC vs resolution](results/auc_vs_resolution.png)
 
@@ -70,7 +95,12 @@ Full numbers: [`results/results.csv`](results/results.csv).
 
 Each row is one test case. Left to right: the full-resolution input, the
 baseline model's Grad-CAM at 128 px, the baseline at 28 px, and the
-resolution-augmented model at 28 px. <!-- GRADCAM_NOTE -->
+resolution-augmented model at 28 px. At 128 px the baseline attends to the
+central lung fields; at 28 px its attention drifts to image borders and
+edges. In the bottom (normal) case this drift flips the baseline to a
+confident false positive (P = 0.96) while fixating on a border artifact,
+whereas the resolution-augmented model keeps its attention on the lungs and
+stays correct (P = 0.00).
 
 ---
 
