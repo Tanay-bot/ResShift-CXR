@@ -1,0 +1,12 @@
+# ResShift-CXR dependencies.
+# On Google Colab, torch/torchvision are preinstalled with GPU support, so
+# `pip install -r requirements.txt` there will just add the lighter packages.
+# For a CPU-only local run, install the CPU torch build first, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0
+torchvision>=0.15
+medmnist>=3.0
+scikit-learn>=1.2
+matplotlib>=3.6
+numpy>=1.23
+Pillow>=9.0

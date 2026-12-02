@@ -1,0 +1,13 @@
+# Dataset (downloaded on first run via medmnist)
+data/
+
+# Training log (verbose; regenerated each run)
+results/train.log
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+venv/
+.venv/
